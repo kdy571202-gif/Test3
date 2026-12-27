@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f1">
+<title>沐澄中醫診所｜五行體質探索</title>
+<style>
+:root{
+  --page:#f7f7f1;--paper:#fffefa;--sage:#829b8d;--sage-dark:#456457;
+  --sage-deep:#304d43;--sage-pale:#e9efe9;--line:#d7e1d8;
+  --ink:#34463e;--muted:#718078;--warm:#c49b72;
+  --wood:#78976c;--wood-bg:#edf2e8;--fire:#c77d66;--fire-bg:#f8ece7;
+  --earth:#b99a60;--earth-bg:#f5f0e4;--metal:#929b9a;--metal-bg:#eef0ee;
+  --water:#6f91a5;--water-bg:#eaf0f4;--radius:22px;
+  --shadow:0 16px 42px rgba(54,78,66,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:28px 16px 56px;min-height:100vh;color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;
+  background:radial-gradient(ellipse at 8% 8%,rgba(130,155,141,.13),transparent 34%),
+  radial-gradient(ellipse at 92% 84%,rgba(196,155,114,.10),transparent 32%),var(--page)}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #b58c62;outline-offset:3px}
+.container{max-width:790px;margin:auto;position:relative}
+.brand{display:flex;justify-content:center;align-items:center;margin:0 auto 18px}
+.brand img{max-width:min(260px,72vw);max-height:74px;object-fit:contain}
+.brand-fallback{font-family:"Noto Serif TC",serif;letter-spacing:.12em;font-size:20px;color:var(--sage-deep)}
+.shell{background:rgba(255,254,250,.94);border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:clamp(22px,5vw,44px);overflow:hidden}
+.hero{text-align:center;position:relative;padding:16px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--sage-dark);font-weight:700}
+.hero h1{font-family:"Noto Serif TC","Noto Sans TC",serif;color:var(--sage-deep);
+  font-size:clamp(29px,6vw,43px);line-height:1.35;letter-spacing:.07em;margin:14px 0 12px}
+.hero .lead{max-width:550px;margin:0 auto;color:var(--muted);font-size:15px}
+.hero-ornament{height:1px;width:min(230px,55%);margin:24px auto;background:linear-gradient(90deg,transparent,var(--sage),transparent)}
+.wuxing{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:510px;margin:25px auto 28px}
+.element{display:flex;flex-direction:column;align-items:center;gap:7px}
+.element .seal{width:clamp(46px,10vw,62px);height:clamp(46px,10vw,62px);border-radius:50%;
+  display:grid;place-items:center;color:white;font-family:"Noto Serif TC",serif;font-size:25px;
+  box-shadow:0 5px 14px rgba(44,68,55,.12);border:3px solid white}
+.element small{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.wood{background:var(--wood)}.fire{background:var(--fire)}.earth{background:var(--earth)}.metal{background:var(--metal)}.water{background:var(--water)}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:999px;padding:12px 23px;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;
+  font-weight:700;font-size:14px;transition:transform .16s,background .16s,border-color .16s}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--sage-dark);color:#fff}.primary:hover{background:var(--sage-deep)}
+.secondary{background:#fffefa;border-color:var(--line);color:var(--sage-deep)}
+.secondary:hover{background:var(--sage-pale)}
+.microcopy{font-size:12px;color:var(--muted);margin:16px 0 0}
+.hero-note{max-width:570px;margin:28px auto 0;padding:16px 18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13px}
+.hero-note strong{color:var(--sage-dark)}
+.hidden{display:none!important}
+.progress{margin-bottom:25px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
+.track{height:7px;border-radius:20px;background:#e7ece7;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--sage-dark));transition:width .25s}
+.question-title{font-family:"Noto Serif TC",serif;color:var(--sage-deep);font-size:23px;margin:0 0 5px}
+.question-hint{font-size:13px;color:var(--muted);margin:0 0 20px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;
+  border:1px solid var(--line);border-radius:15px;padding:14px 15px;color:var(--ink);cursor:pointer}
+.option:hover{border-color:var(--sage)}
+.option[aria-pressed="true"]{background:var(--sage-pale);border-color:var(--sage-dark);color:var(--sage-deep);font-weight:700}
+.check{width:21px;height:21px;flex:0 0 21px;border:1.5px solid #b9c9bd;border-radius:6px;
+  display:grid;place-items:center;background:white;color:white;font-size:13px}
+.option[aria-pressed="true"] .check{background:var(--sage-dark);border-color:var(--sage-dark)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.result-head{text-align:center;border-bottom:1px solid var(--line);padding-bottom:23px;margin-bottom:23px}
+.tag{display:inline-block;border-radius:99px;background:var(--sage-pale);color:var(--sage-dark);
+  padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.result-title{font-family:"Noto Serif TC",serif;color:var(--sage-deep);font-size:clamp(26px,5vw,34px);margin:12px 0 5px}
+.result-sub{color:var(--muted);font-size:14px}
+.section-title{font-family:"Noto Serif TC",serif;color:var(--sage-deep);font-size:20px;margin:26px 0 12px}
+.element-cards{display:grid;gap:12px}
+.el-card{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:15px;
+  border:1px solid var(--line);border-radius:18px;background:#fff}
+.el-seal{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:white;
+  font-family:"Noto Serif TC",serif;font-size:27px;margin:auto}
+.el-card h3{font-size:15px;color:var(--sage-deep);margin:0 0 4px}
+.el-card p{font-size:13px;color:var(--muted);margin:2px 0}
+.bars{display:grid;gap:10px;margin:15px 0 22px}
+.bar-row{display:grid;grid-template-columns:45px 1fr 42px;gap:10px;align-items:center;font-size:12px}
+.bar-track{height:9px;border-radius:20px;background:#edf0ec;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px}
+.score-note{font-size:12px;color:var(--muted);margin-top:-12px}
+.tip-box{margin-top:20px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#f1f5ef,#faf8f1);
+  border:1px solid var(--line)}
+.tip-kicker{font-size:11px;letter-spacing:.15em;color:var(--sage-dark);font-weight:800}
+.tip-box h3{font-family:"Noto Serif TC",serif;font-size:21px;color:var(--sage-deep);margin:5px 0 8px}
+.tip-box p{font-size:14px;margin:0;color:var(--ink)}
+.tip-foot{font-size:12px!important;color:var(--muted)!important;margin-top:10px!important}
+.notice{padding:14px 16px;border-left:3px solid var(--warm);background:#faf7f0;color:#75664f;
+  border-radius:0 12px 12px 0;font-size:12px;margin:18px 0}
+.result-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.link-card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:16px;color:var(--sage-deep);transition:background .15s}
+.link-card:hover{background:var(--sage-pale)}
+.link-card strong{display:block;font-family:"Noto Serif TC",serif;font-size:17px}
+.link-card span{font-size:12px;color:var(--muted)}
+.share-box{margin-top:25px;text-align:center;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.share-box h3{font-size:16px;color:var(--sage-deep);margin:0 0 4px}
+.share-box p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.preview{max-width:280px;margin:0 auto 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.preview img{width:100%;display:block}
+.cta{margin-top:22px;padding:20px;text-align:center;border-radius:18px;background:var(--sage-pale)}
+.cta h3{font-family:"Noto Serif TC",serif;color:var(--sage-deep);font-size:20px;margin:0 0 5px}
+.cta p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.disclaimer{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(33,52,43,.48);display:none;align-items:center;
+  justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--paper);border-radius:22px;max-width:650px;width:100%;max-height:85vh;overflow:auto;padding:24px}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:18px 0}
+.ov-card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.ov-card .el-seal{width:48px;height:48px;font-size:22px;margin:0 auto 8px}
+.ov-card strong{display:block;color:var(--sage-deep);font-size:14px}
+.ov-card p{font-size:12px;color:var(--muted);margin:5px 0 0}
+@media(max-width:560px){
+ body{padding:16px 11px 36px}.shell{padding:22px 16px;border-radius:22px}
+ .wuxing{gap:4px}.element small{font-size:11px}
+ .el-card{grid-template-columns:58px 1fr;padding:12px}.el-seal{width:52px;height:52px}
+ .result-links{grid-template-columns:1fr}.nav .btn{padding:11px 16px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="brand">
+    <img id="clinic-logo" src="LOGO.jpg" alt="沐澄中醫診所" onerror="this.remove();document.getElementById('brand-fallback').classList.remove('hidden')">
+    <div id="brand-fallback" class="brand-fallback hidden">沐澄中醫診所</div>
+  </header>
+
+  <main class="shell">
+    <section id="screen-start" class="hero">
+      <div class="eyebrow">MUCHENG · HEALTH EXPLORATION</div>
+      <h1>認識自己，<br>從了解身體開始</h1>
+      <p class="lead">透過中醫五行的角度，整理近期的生活與身體訊號，開啟一段更認識自己的健康探索。</p>
+      <div class="hero-ornament"></div>
+      <div class="wuxing" aria-label="木火土金水五行">
+        <div class="element"><span class="seal wood">木</span><small>生長</small></div>
+        <div class="element"><span class="seal fire">火</span><small>活力</small></div>
+        <div class="element"><span class="seal earth">土</span><small>承載</small></div>
+        <div class="element"><span class="seal metal">金</span><small>收斂</small></div>
+        <div class="element"><span class="seal water">水</span><small>涵養</small></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="startQuiz()">開始五行探索</button>
+        <button class="btn secondary" onclick="openOverview()">先認識五行</button>
+      </div>
+      <p class="microcopy">約 3 分鐘・免費探索・無須填寫個人資料</p>
+      <div class="hero-note"><strong>沐澄中醫診所</strong><br>如沐春風，健康澄明。以中醫觀點陪伴你認識身體、照顧日常。</div>
+    </section>
+
+    <section id="screen-quiz" class="hidden">
+      <div class="progress">
+        <div class="progress-meta"><span id="progress-text">第 1 / 6 組</span><span id="progress-pct">17%</span></div>
+        <div class="track"><div id="progress-bar" class="fill"></div></div>
+      </div>
+      <h2 id="question-title" class="question-title"></h2>
+      <p id="question-hint" class="question-hint"></p>
+      <div id="options" class="options"></div>
+      <div class="nav">
+        <button id="btn-prev" class="btn secondary" onclick="prevStep()">上一步</button>
+        <button id="btn-next" class="btn primary" onclick="nextStep()">下一組</button>
+      </div>
+    </section>
+
+    <section id="screen-result" class="hidden">
+      <div class="result-head">
+        <span class="tag" id="result-mode-badge">五行探索結果</span>
+        <h2 id="result-title" class="result-title"></h2>
+        <div id="result-sub" class="result-sub"></div>
+      </div>
+      <div id="element-cards" class="element-cards"></div>
+      <h3 class="section-title">五行訊號分布</h3>
+      <div id="result-bars" class="bars"></div>
+      <p class="score-note">分數為本問卷各類題目的相對訊號整理，並非五行比例、體質診斷或疾病判定。</p>
+      <div id="weak-box" class="tip-box"></div>
+      <div class="notice">本測驗為中醫文化與日常健康探索，不能取代醫師診察。若有持續、加重或突然出現的不適，請尋求醫療評估；若出現急性胸痛或明顯呼吸困難，請立即就醫。</div>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="restartQuiz()">重新探索</button>
+        <button class="btn secondary" onclick="openOverview()">五行總覽</button>
+        <button class="btn secondary" onclick="copyResult()">複製結果</button>
+      </div>
+      <div class="result-links">
+        <a class="link-card" href="https://www.instagram.com/mucheng.cmc/" target="_blank" rel="noopener noreferrer">
+          <strong>認識中醫五行 ↗</strong><span>前往 Instagram，閱讀更多中醫衛教</span>
+        </a>
+        <a class="link-card" href="https://www.muchengcmc.com/" target="_blank" rel="noopener noreferrer">
+          <strong>認識沐澄中醫 ↗</strong><span>前往診所官方網站，了解醫師與診療資訊</span>
+        </a>
+      </div>
+      <div class="share-box">
+        <h3>收藏你的五行探索小卡</h3>
+        <p>可下載 PNG 圖卡，留存本次探索結果。</p>
+        <div class="preview"><img id="share-preview-img" alt="五行探索結果分享圖卡預覽"></div>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="downloadShareCard()">下載 PNG</button>
+          <button class="btn secondary" onclick="shareCardNative()">分享圖卡</button>
+        </div>
+      </div>
+      <div class="cta">
+        <h3>想更深入了解自己的身體狀態？</h3>
+        <p>實際體質仍需由中醫師依個人狀況辨證評估，歡迎進一步諮詢沐澄中醫。</p>
+        <a class="btn primary" href="https://line.me/ti/p/~@208rnctb" target="_blank" rel="noopener noreferrer">LINE 預約諮詢</a>
+      </div>
+      <p class="disclaimer">本頁內容僅供一般衛教與自我觀察參考，並非醫療診斷或治療建議。</p>
+    </section>
+  </main>
+</div>
+
+<div id="overview-modal" class="modal-backdrop" onclick="closeOverview(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="overview-title" onclick="event.stopPropagation()">
+    <h2 id="overview-title" class="result-title" style="text-align:center;font-size:25px">認識中醫五行</h2>
+    <p style="text-align:center;color:var(--muted);font-size:13px">五行是中醫理解自然與人體變化的傳統理論之一。</p>
+    <div id="overview-grid" class="overview-grid"></div>
+    <div style="text-align:center"><button class="btn primary" onclick="closeOverview()">關閉</button></div>
+  </div>
+</div>
+
+<script>
+const elements={
+ wood:{char:"木",label:"木行",color:"#78976c",bg:"#edf2e8",typeName:"木行訊號較明顯",traits:"重視方向與規劃，遇到壓力時可能較容易緊繃。",body:"問卷中較常出現肩頸緊繃、眼睛疲勞或壓力相關訊號。",tip:"最近可以替自己安排短暫的伸展與戶外走動。工作或用眼一段時間後，起身活動肩頸、看看遠方，也別忘了替行程留一點彈性。",doctor:"身體緊繃有時也和長時間維持同一姿勢、壓力與休息不足有關。與其勉強撐過去，不妨先從規律活動、適度伸展與安排休息開始。"},
+ fire:{char:"火",label:"火行",color:"#c77d66",bg:"#f8ece7",typeName:"火行訊號較明顯",traits:"感受力與反應較敏銳，忙碌時可能較難讓心情慢下來。",body:"問卷中較常出現睡眠、口乾或情緒起伏相關訊號。",tip:"試著建立固定的睡前緩衝時間，睡前減少滑手機與刺激性活動，讓身心慢慢切換到休息模式。",doctor:"睡眠與情緒會受到生活節奏、壓力、飲食及環境等多種因素影響。若睡眠困擾持續發生，建議記錄作息並與醫師討論，不必只靠意志力硬撐。"},
+ earth:{char:"土",label:"土行",color:"#b99a60",bg:"#f5f0e4",typeName:"土行訊號較明顯",traits:"重視穩定與照顧，生活節奏忙亂時可能容易感到負擔。",body:"問卷中較常出現飯後脹氣、食慾或水腫相關訊號。",tip:"先從三餐定時、細嚼慢嚥與適度活動做起。留意哪些飲食或生活情境容易讓自己感到不舒服，逐步找到適合自己的節奏。",doctor:"消化狀態常與飲食內容、進食速度、作息及壓力交互影響。可以先觀察飲食與症狀的關聯；若腹痛、排便改變或水腫持續，請尋求專業評估。"},
+ metal:{char:"金",label:"金行",color:"#929b9a",bg:"#eef0ee",typeName:"金行訊號較明顯",traits:"做事講求條理與品質，有時容易把標準放得很高。",body:"問卷中較常出現鼻部、喉嚨或皮膚乾燥相關訊號。",tip:"留意環境濕度與空氣品質，依個人狀況補充水分並做好皮膚保濕。換季時也可以多觀察身體對環境變化的反應。",doctor:"鼻子、呼吸道與皮膚的不適可能有不同原因，例如過敏、感染或環境刺激。若症狀反覆或影響生活，建議由醫師確認原因，再選擇合適的照護方式。"},
+ water:{char:"水",label:"水行",color:"#6f91a5",bg:"#eaf0f4",typeName:"水行訊號較明顯",traits:"思考細膩、偏好穩定，疲累時可能需要較多時間恢復。",body:"問卷中較常出現怕冷、腰膝或夜間排尿相關訊號。",tip:"把充足睡眠與適度休息放在優先位置，避免長時間過勞。天冷時注意保暖，也可依體力安排溫和的日常活動。",doctor:"怕冷、疲倦、腰膝不適或夜尿都可能受到多種因素影響，不能單憑這些訊號推論腎臟或其他器官出了問題。若反覆發生，請讓醫師進一步評估。"}
+};
+const steps=[
+{type:"multi",title:"1. 頭肩頸與壓力訊號",hint:"可複選最近 1 個月符合的狀況；都沒有可直接下一組。",items:[
+{t:"肩頸僵硬、容易痠痛",w:{wood:1}},{t:"眼睛容易乾澀、痠脹或模糊",w:{wood:1}},{t:"胸悶、心悸或偶爾覺得喘不過氣",w:{fire:1}},{t:"容易焦躁、壓力大就想嘆氣",w:{wood:1,fire:.5}}]},
+{type:"multi",title:"2. 睡眠與情緒訊號",hint:"可複選最近 1 個月符合的狀況；都沒有可直接下一組。",items:[
+{t:"難入睡、躺在床上想很多",w:{wood:.5,fire:1}},{t:"淺眠、多夢或半夜容易醒來",w:{fire:1,wood:.5}},{t:"情緒起伏大、經前特別煩躁",w:{wood:1}},{t:"白天容易精神疲勞、昏沉沒電",w:{earth:.5,water:1}}]},
+{type:"multi",title:"3. 消化與體態訊號",hint:"可複選最近 1 個月符合的狀況；都沒有可直接下一組。",items:[
+{t:"飯後容易脹氣、打嗝或消化不良",w:{earth:1}},{t:"食慾不穩，或特別想吃甜食／澱粉",w:{earth:1}},{t:"臉、眼皮或小腿容易水腫",w:{earth:.5,water:1}},{t:"排便不順（偏軟散或經常卡卡）",w:{earth:.5,metal:.5}}]},
+{type:"multi",title:"4. 呼吸與表層訊號",hint:"可複選最近 1 個月符合的狀況；都沒有可直接下一組。",items:[
+{t:"換季容易打噴嚏、鼻塞或過敏",w:{metal:1}},{t:"喉嚨乾癢、容易有痰或咳嗽",w:{metal:1}},{t:"皮膚偏乾、脫皮或容易敏感",w:{metal:1}},{t:"嘴唇乾、口乾舌燥或容易口破",w:{fire:1}}]},
+{type:"multi",title:"5. 寒熱與下肢訊號",hint:"可複選最近 1 個月符合的狀況；都沒有可直接下一組。",items:[
+{t:"手腳冰冷、吹冷氣特別怕冷",w:{water:1,earth:.5}},{t:"腰痠、膝蓋或腳部容易沒力",w:{water:1}},{t:"容易健忘、頻尿或起夜",w:{water:1}},{t:"臉色容易泛紅、怕熱或偏好重口味",w:{fire:.5,water:.5}}]},
+{type:"single",title:"6. 最近最困擾你的是？",hint:"單選 1 項，作為本次訊號整理的參考。",items:[
+{t:"肩頸硬、眼睛累、容易急躁",w:{wood:1}},{t:"心浮氣躁、口乾、睡不好",w:{fire:1}},{t:"脹氣、水腫、飯後好想睡",w:{earth:1}},{t:"鼻過敏、皮膚乾、喉嚨卡",w:{metal:1}},{t:"怕冷、腰痠、怎麼睡都累",w:{water:1}},{t:"目前都還好，只是想探索看看",w:{}}]}
+];
+let currentStep=0,selectedMulti=steps.map(()=>[]),selectedSingle=null,lastResultText="",lastShareBlob=null,lastShareUrl="";
+function showScreen(id){["screen-start","screen-quiz","screen-result"].forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function startQuiz(){currentStep=0;selectedMulti=steps.map(()=>[]);selectedSingle=null;showScreen("screen-quiz");renderStep();}
+function renderStep(){
+ const step=steps[currentStep],pct=Math.round((currentStep+1)/steps.length*100);
+ document.getElementById("progress-text").textContent=`第 ${currentStep+1} / ${steps.length} 組`;
+ document.getElementById("progress-pct").textContent=`${pct}%`;
+ document.getElementById("progress-bar").style.width=pct+"%";
+ document.getElementById("btn-prev").style.visibility=currentStep===0?"hidden":"visible";
+ document.getElementById("btn-next").textContent=currentStep===steps.length-1?"查看探索結果":"下一組";
+ document.getElementById("question-title").textContent=step.title;
+ document.getElementById("question-hint").textContent=step.hint;
+ const wrap=document.getElementById("options");wrap.innerHTML="";
+ step.items.forEach((item,idx)=>{
+  const selected=step.type==="multi"?selectedMulti[currentStep].includes(idx):selectedSingle===idx;
+  const btn=document.createElement("button");btn.type="button";btn.className="option";
+  btn.setAttribute("aria-pressed",String(selected));
+  btn.innerHTML=`<span class="check" aria-hidden="true">${selected?"✓":""}</span><span>${item.t}</span>`;
+  btn.addEventListener("click",()=>{
+   if(step.type==="multi"){const arr=selectedMulti[currentStep],pos=arr.indexOf(idx);if(pos>=0)arr.splice(pos,1);else arr.push(idx);}
+   else selectedSingle=idx;
+   renderStep();
+  });wrap.appendChild(btn);
+ });
+}
+function prevStep(){if(currentStep>0){currentStep--;renderStep();}}
+function nextStep(){if(currentStep<steps.length-1){currentStep++;renderStep();}else showResult();}
+function calculateScores(){
+ const raw={wood:0,fire:0,earth:0,metal:0,water:0},max={wood:0,fire:0,earth:0,metal:0,water:0};
+ steps.forEach((step,si)=>step.items.forEach((item,ii)=>Object.entries(item.w).forEach(([k,v])=>{max[k]+=v;if(step.type==="multi"?selectedMulti[si].includes(ii):selectedSingle===ii)raw[k]+=v;})));
+ const scores={};Object.keys(raw).forEach(k=>scores[k]=max[k]?Math.round(raw[k]/max[k]*100):0);
+ const count=selectedMulti.reduce((n,a)=>n+a.length,0)+(selectedSingle!==null&&selectedSingle<5?1:0);
+ const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ const [primaryKey,primaryPct]=sorted[0],[secondaryKey,secondaryPct]=sorted[1];
+ return {scores,sorted,primaryKey,secondaryKey,isBalanced:count===0,isMixed:count>0&&secondaryPct>0&&primaryPct-secondaryPct<=12};
+}
+function renderElementCard(key,role){
+ const e=elements[key];return `<article class="el-card"><div class="el-seal" style="background:${e.color}">${e.char}</div><div><h3>${role}｜${e.typeName}</h3><p>${e.traits}</p><p>${e.body}</p></div></article>`;
+}
+async function showResult(){
+ const r=calculateScores(),p=elements[r.primaryKey],s=elements[r.secondaryKey];
+ const title=r.isBalanced?"本次未見明顯集中訊號":r.isMixed?`${p.label}・${s.label}`:p.typeName;
+ const sub=r.isBalanced?"這次沒有勾選明顯困擾的項目，持續留意日常作息即可。":r.isMixed?`本次問卷中，${p.label}與${s.label}相關訊號較為接近。`:`本次問卷中，${p.label}相關訊號較為明顯。`;
+ document.getElementById("result-mode-badge").textContent=r.isBalanced?"探索小結":r.isMixed?"雙重訊號":"主要訊號";
+ document.getElementById("result-title").textContent=title;document.getElementById("result-sub").textContent=sub;
+ document.getElementById("element-cards").innerHTML=r.isBalanced?"":r.isMixed?renderElementCard(r.primaryKey,"主要傾向")+renderElementCard(r.secondaryKey,"次要傾向"):renderElementCard(r.primaryKey,"主要傾向");
+ document.getElementById("result-bars").innerHTML=["wood","fire","earth","metal","water"].map(k=>`<div class="bar-row"><strong>${elements[k].label}</strong><div class="bar-track"><div class="bar-fill" style="width:${r.scores[k]}%;background:${elements[k].color}"></div></div><span style="text-align:right">${r.scores[k]}</span></div>`).join("");
+ const tip=r.isBalanced?"這次沒有勾選明顯集中的困擾訊號。可以持續維持規律作息、均衡飲食與適度活動，也別忘了依照每天的狀態調整步調。":p.tip;
+ const doctor=r.isBalanced?"健康狀態會隨著季節、作息與生活壓力改變。日常觀察不必追求完美，找到自己能長期維持的生活節奏，就是很好的照顧。":p.doctor;
+ document.getElementById("weak-box").innerHTML=`<div class="tip-kicker">A NOTE FROM OUR DIRECTOR</div><h3>院長小叮嚀</h3><p>${doctor}</p><p style="margin-top:12px"><strong>日常可以這樣做：</strong>${tip}</p><p class="tip-foot">以上為一般生活照護提醒，並非針對個人的診療建議。</p>`;
+ lastResultText=`沐澄中醫｜五行體質探索：${title}。${sub}`;
+ showScreen("screen-result");await refreshSharePreview({scores,title,sub,tip,doctor,primaryKey:r.primaryKey,secondaryKey:r.secondaryKey,isMixed:r.isMixed,isBalanced:r.isBalanced});
+}
+function restartQuiz(){startQuiz();}
+function openOverview(){
+ const grid=document.getElementById("overview-grid");grid.innerHTML="";
+ Object.values(elements).forEach(e=>{grid.innerHTML+=`<div class="ov-card"><div class="el-seal" style="background:${e.color}">${e.char}</div><strong>${e.label}</strong><p>${e.traits}</p></div>`;});
+ document.getElementById("overview-modal").classList.add("open");
+}
+function closeOverview(e){if(!e||e.target.id==="overview-modal")document.getElementById("overview-modal").classList.remove("open");}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let line="",yy=y;for(const ch of [...text]){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=ch;yy+=lineHeight;}else line=test;}if(line)ctx.fillText(line,x,yy);}
+async function refreshSharePreview(data){
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,"#f7f7f1");g.addColorStop(1,"#e8efe8");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.strokeStyle="#cbd9ce";x.lineWidth=5;x.strokeRect(48,48,984,1824);
+ x.textAlign="center";x.fillStyle="#304d43";x.font="bold 48px sans-serif";x.fillText("沐澄中醫診所",540,155);
+ x.fillStyle="#829b8d";x.font="28px sans-serif";x.fillText("MUCHENG · HEALTH EXPLORATION",540,205);
+ x.fillStyle="#456457";x.font="bold 34px sans-serif";x.fillText("五行體質探索結果",540,310);
+ x.fillStyle="#304d43";x.font="bold 58px sans-serif";wrapText(x,data.title,540,420,850,75);
+ x.fillStyle="#718078";x.font="28px sans-serif";wrapText(x,data.sub,540,510,850,44);
+ const keys=["wood","fire","earth","metal","water"];let y=650;
+ keys.forEach(k=>{const e=elements[k];x.textAlign="left";x.fillStyle="#34463e";x.font="bold 30px sans-serif";x.fillText(e.label,140,y+25);
+  x.fillStyle="#e2e9e2";x.fillRect(270,y,580,26);x.fillStyle=e.color;x.fillRect(270,y,580*data.scores[k]/100,26);
+  x.textAlign="right";x.fillStyle="#718078";x.fillText(String(data.scores[k]),930,y+25);y+=75;});
+ x.fillStyle="#fffefa";x.fillRect(100,1100,880,490);x.strokeStyle="#d7e1d8";x.strokeRect(100,1100,880,490);
+ x.textAlign="center";x.fillStyle="#456457";x.font="bold 36px sans-serif";x.fillText("院長小叮嚀",540,1175);
+ x.textAlign="left";x.fillStyle="#34463e";x.font="28px sans-serif";wrapText(x,data.doctor,150,1245,780,45);
+ x.fillStyle="#456457";x.font="bold 30px sans-serif";x.fillText("日常可以這樣做",150,1430);
+ x.fillStyle="#34463e";x.font="27px sans-serif";wrapText(x,data.tip,150,1480,780,42);
+ x.textAlign="center";x.fillStyle="#456457";x.font="bold 28px sans-serif";x.fillText("www.muchengcmc.com",540,1715);
+ x.fillStyle="#718078";x.font="24px sans-serif";x.fillText("僅供日常健康探索參考，非醫療診斷",540,1780);
+ const blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)return;
+ if(lastShareUrl)URL.revokeObjectURL(lastShareUrl);lastShareBlob=blob;lastShareUrl=URL.createObjectURL(blob);
+ document.getElementById("share-preview-img").src=lastShareUrl;
+}
+function downloadShareCard(){if(!lastShareBlob)return alert("圖卡尚未完成，請稍後再試。");const a=document.createElement("a");a.href=lastShareUrl;a.download="mucheng-wuxing-exploration.png";a.click();}
+async function shareCardNative(){if(!lastShareBlob)return;const file=new File([lastShareBlob],"mucheng-wuxing-exploration.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"沐澄中醫五行探索",text:lastResultText});return;}catch(e){}}downloadShareCard();}
+function copyResult(){if(navigator.clipboard){navigator.clipboard.writeText(lastResultText).then(()=>alert("已複製探索結果。"));}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOverview();});
+</script>
+</body>
+</html>
