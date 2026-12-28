@@ -204,7 +204,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #6b9d99;outline-offset:3p
       <div class="season-banner">冬季三九貼現正敷貼中，歡迎來電洽詢</div>
       <div class="btn-row">
         <a class="btn btn-gold" href="tel:0287683377">撥打電話</a>
-        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=台北市信義區松信路77號">地圖導航</a>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%90%E6%BE%84%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80&query_place_id=ChIJ8QbrKKurQjQR1G2kQfUuUiw">地圖導航</a>
       </div>
     <div class="services-box"><p><b>傳統針灸</b>肩頸痠痛、偏頭痛、坐骨神經痛、運動傷害</p><p><b>內科</b>體質調理、睡眠障礙、感冒過敏、腸胃與皮膚</p><p><b>婦科</b>月經不調、經前症候群、更年期、備孕產後</p><p><b>兒科</b>生長發育、腸胃調理、免疫力、轉骨</p><p><b>自費項目</b>埋線瘦身、美顏針、雷射針灸、三伏三九貼等</p></div>
     </section>
@@ -283,7 +283,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #6b9d99;outline-offset:3p
         </div>
         <div class="btn-row">
           <a class="btn btn-gold" href="tel:0287683377">撥打電話</a>
-          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=台北市信義區松信路77號">地圖導航</a>
+          <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%90%E6%BE%84%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80&query_place_id=ChIJ8QbrKKurQjQR1G2kQfUuUiw">地圖導航</a>
         </div>
       </div>
       <p class="disclaimer">本頁內容僅供一般衛教與自我觀察參考，並非醫療診斷或治療建議。</p>
@@ -452,6 +452,18 @@ async function refreshSharePreview(data){
   x.setLineDash([4,8]);line(38,903,388,gold);x.setLineDash([]);
   const keys=data.isBalanced?[]:[data.primaryKey].concat(data.isMixed?[data.secondaryKey]:[]);
   const wrap=(t,max)=>{const out=[""];for(const ch of t){if(x.measureText(out[out.length-1]+ch).width>max&&!"。，、；".includes(ch))out.push("");out[out.length-1]+=ch;}return out;};
+  const motif=(k,y,h,col)=>{x.save();drawRoundRect(x,43,y,855,h,26);x.clip();const b=y+h;x.fillStyle=col;x.strokeStyle=col;x.lineCap="round";
+    const path=(a,al)=>{x.globalAlpha=al;x.beginPath();a();x.closePath();x.fill();};
+    if(k==="wood"){sprig(55,b-4,-1.25,.95,.6);sprig(60,b-4,-.35,.7,.45);sprig(900,b-2,-2.5,.8,.4);}
+    if(k==="water"){[[120,b-28],[830,b-18]].forEach(([cx,cy])=>{[30,62,96,132].forEach((r,n)=>{x.globalAlpha=.5-n*.09;x.lineWidth=4;x.beginPath();x.ellipse(cx,cy,r,r*.25,0,0,Math.PI*2);x.stroke();});});
+      [0,24].forEach((d,n)=>path(()=>{x.moveTo(43,b-30+d);for(let px=43;px<898;px+=140){x.quadraticCurveTo(px+35,b-48+d,px+70,b-28+d);x.quadraticCurveTo(px+105,b-10+d,px+140,b-30+d);}x.lineTo(898,b+30);x.lineTo(43,b+30);},.12+n*.08));}
+    if(k==="fire"){const flame=(cx,w,t,al)=>path(()=>{x.moveTo(cx,b);x.bezierCurveTo(cx-w,b,cx-w,b-t*.45,cx-w*.15,b-t);x.bezierCurveTo(cx,b-t*.65,cx+w*.35,b-t*.65,cx+w*.4,b-t*.8);x.bezierCurveTo(cx+w*1.1,b-t*.35,cx+w*.8,b,cx,b);},al);
+      [[95,38,95],[145,26,62],[62,22,52],[845,32,78],[880,22,50]].forEach(([cx,w,t])=>{flame(cx,w,t,.24);flame(cx,w*.55,t*.55,.3);});}
+    if(k==="earth"){const hill=(a,c,d,t,al)=>path(()=>{x.moveTo(a,b);x.quadraticCurveTo(c,b-t,d,b);},al);
+      hill(20,110,230,110,.3);hill(110,200,320,66,.22);hill(640,790,900,70,.22);hill(760,860,960,108,.3);}
+    if(k==="metal"){[[92,b-42,32],[150,b-24,19],[852,b-38,28]].forEach(([cx,cy,r])=>{x.globalAlpha=.45;x.lineWidth=5;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();x.lineWidth=3;x.strokeRect(cx-r*.3,cy-r*.3,r*.6,r*.6);});
+      [[62,b-98,12],[160,b-80,9],[882,b-90,11]].forEach(([cx,cy,r])=>path(()=>{x.moveTo(cx,cy-r);x.quadraticCurveTo(cx,cy,cx+r,cy);x.quadraticCurveTo(cx,cy,cx,cy+r);x.quadraticCurveTo(cx,cy,cx-r,cy);x.quadraticCurveTo(cx,cy,cx,cy-r);},.55));}
+    x.restore();};
   const cards=keys.map(k=>{const e=elements[k];x.font=`500 24px ${sans}`;
     const rows=[["性格特徵：",e.traits],["身體傾向：",e.body],["對應臟腑：",e.organ]].flatMap(([a,b])=>wrap(a+b,540).map((t,i)=>[t,i?"":a]));
     return {e,rows,h:Math.max(228,95+rows.length*33)};});
@@ -459,7 +471,7 @@ async function refreshSharePreview(data){
   let y=418+extra;
   cards.forEach(({e,rows,h},i)=>{
     box(43,y,855,h,26,e.bg,e.color);
-    sprig(60,y+h-12,-1.15,.7,.35);
+    motif(keys[i],y,h,e.color);
     x.fillStyle=e.color;x.beginPath();x.arc(196,y+h/2,78,0,Math.PI*2);x.fill();
     text(e.char,196,y+h/2+6,66,"#fff");text(i?"副五行":"主五行",196,y+h/2+47,26,"#fff");
     line(308,309,y+20,e.color);x.beginPath();x.moveTo(308,y+28);x.lineTo(308,y+h-28);x.stroke();
